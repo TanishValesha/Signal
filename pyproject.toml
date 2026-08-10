@@ -1,0 +1,25 @@
+[project]
+name = "signal"
+version = "0.1.0"
+description = "Multi-source customer intelligence agent — detects churn risk and expansion opportunities from 6 real APIs and provides further actions"
+readme = "README.md"
+authors = [
+    { name = "Tanish Valesha", email = "tanishsvalesha@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.19.1",
+    "asyncpg>=0.31.0",
+    "psycopg2-binary>=2.9.12",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.15.0",
+    "python-dotenv>=1.2.2",
+    "sqlalchemy[asyncio]>=2.0.51",
+]
+
+[project.scripts]
+signal = "signal:main"
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
