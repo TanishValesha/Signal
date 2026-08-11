@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     app_env: str = "development"
     app_secret_key: str
 
+    # Stripe
+    stripe_secret_key: str = ""
+    stripe_webhook_secret: str = ""
+
 
 @lru_cache()
 def get_settings() -> Settings:
