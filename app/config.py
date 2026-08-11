@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     stripe_secret_key: str = ""
     stripe_webhook_secret: str = ""
 
+    # Slack
+    slack_bot_token: str = ""
+
 
 @lru_cache()
 def get_settings() -> Settings:
