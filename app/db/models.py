@@ -23,11 +23,11 @@ class Base(DeclarativeBase):
 
 class EventSource(str, enum.Enum):
     STRIPE = "stripe"
-    GITHUB = "github"
     POSTHOG = "posthog"
     HUBSPOT = "hubspot"
     SLACK = "slack"
-    SENTRY = "sentry"
+    INTERCOM = "intercom"
+    ZENDESK = "zendesk"
 
 
 class ActionType(str, enum.Enum):

@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     # Slack
     slack_bot_token: str = ""
 
+    # HubSpot
+    hubspot_access_token: str = ""
+
 
 @lru_cache()
 def get_settings() -> Settings:
