@@ -64,8 +64,8 @@ class StripeClient(BaseIntegrationClient):
                         "amount_due": inv.amount_due,
                         "amount_paid": inv.amount_paid,
                         "status": inv.status,
-                        "due_date": inv.due_date,
-                        "paid": inv.paid,
+                        "due_date": getattr(inv, "due_date", None),
+                        "paid": getattr(inv, "paid", None),
                     },
                 })
         except stripe.error.StripeError:
@@ -84,7 +84,7 @@ class StripeClient(BaseIntegrationClient):
                     "event_type": f"payment_intent.{pi.status}",
                     "timestamp": datetime.fromtimestamp(pi.created),
                     "payload": {
-                        "amount": pi.amount,
+                        "amount": getattr(pi, "amount", None),
                         "status": pi.status,
                         "currency": pi.currency,
                     },
@@ -100,23 +100,25 @@ class StripeClient(BaseIntegrationClient):
             for sub in subscriptions.auto_paging_iter():
                 plan_name = None
                 plan_amount = None
-                if sub.get("items") and sub["items"].data:
-                    price = sub["items"].data[0].price
+                items = getattr(sub, "items", None)
+                if items and items.data:
+                    price = items.data[0].price
                     if price:
-                        plan_name = price.nickname
-                        plan_amount = price.unit_amount
+                        plan_name = getattr(price, "nickname", None)
+                        plan_amount = getattr(price, "unit_amount", None)
 
+                period_start = getattr(sub, "current_period_start", None)
                 events.append({
                     "external_id": sub.id,
-                    "event_type": f"subscription.{sub.status}",
-                    "timestamp": datetime.fromtimestamp(sub.current_period_start),
+                    "event_type": f"subscription.{getattr(sub, 'status', 'unknown')}",
+                    "timestamp": datetime.fromtimestamp(period_start) if period_start else datetime.utcnow(),
                     "payload": {
-                        "status": sub.status,
+                        "status": getattr(sub, "status", None),
                         "plan_name": plan_name,
                         "plan_amount": plan_amount,
-                        "current_period_start": sub.current_period_start,
-                        "current_period_end": sub.current_period_end,
-                        "cancel_at_period_end": sub.cancel_at_period_end,
+                        "current_period_start": period_start,
+                        "current_period_end": getattr(sub, "current_period_end", None),
+                        "cancel_at_period_end": getattr(sub, "cancel_at_period_end", None),
                     },
                 })
         except stripe.error.StripeError:
