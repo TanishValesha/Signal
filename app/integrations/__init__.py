@@ -12,6 +12,7 @@ from app.integrations.intercom_client import IntercomClient
 from app.integrations.posthog_client import PostHogClient
 from app.integrations.slack_client import SlackClient
 from app.integrations.stripe_client import StripeClient
+from app.integrations.zendesk_client import ZendeskClient
 
 # Registry of all available integration clients.
 # The ingest node iterates this list, instantiates each client,
@@ -23,6 +24,7 @@ INTEGRATION_CLIENTS: list[type[BaseIntegrationClient]] = [
     HubSpotClient,
     PostHogClient,
     IntercomClient,
+    ZendeskClient,
 ]
 
 __all__ = [
@@ -33,4 +35,5 @@ __all__ = [
     "PostHogClient",
     "SlackClient",
     "StripeClient",
+    "ZendeskClient",
 ]

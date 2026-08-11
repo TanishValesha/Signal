@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     # Intercom
     intercom_access_token: str = ""
 
+    # Zendesk
+    zendesk_email: str = ""
+    zendesk_api_token: str = ""
+    zendesk_subdomain: str = ""
+
 
 @lru_cache()
 def get_settings() -> Settings:
