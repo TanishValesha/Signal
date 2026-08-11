@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     # HubSpot
     hubspot_access_token: str = ""
 
+    # PostHog
+    posthog_api_key: str = ""
+    posthog_project_id: str = ""
+
 
 @lru_cache()
 def get_settings() -> Settings:
