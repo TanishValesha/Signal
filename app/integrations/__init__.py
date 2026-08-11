@@ -8,6 +8,7 @@ To add a new integration:
 
 from app.integrations.base import BaseIntegrationClient
 from app.integrations.hubspot_client import HubSpotClient
+from app.integrations.intercom_client import IntercomClient
 from app.integrations.posthog_client import PostHogClient
 from app.integrations.slack_client import SlackClient
 from app.integrations.stripe_client import StripeClient
@@ -21,11 +22,13 @@ INTEGRATION_CLIENTS: list[type[BaseIntegrationClient]] = [
     SlackClient,
     HubSpotClient,
     PostHogClient,
+    IntercomClient,
 ]
 
 __all__ = [
     "BaseIntegrationClient",
     "HubSpotClient",
+    "IntercomClient",
     "INTEGRATION_CLIENTS",
     "PostHogClient",
     "SlackClient",

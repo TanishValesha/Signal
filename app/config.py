@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     posthog_api_key: str = ""
     posthog_project_id: str = ""
 
+    # Intercom
+    intercom_access_token: str = ""
+
 
 @lru_cache()
 def get_settings() -> Settings:
