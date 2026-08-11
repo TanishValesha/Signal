@@ -7,3 +7,6 @@ psycopg2-binary
 stripe
 httpx
 slack-sdk
+langgraph
+langchain
+langchain-groq
